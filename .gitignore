@@ -1,0 +1,7 @@
+.lake/
+build/
+*.olean
+.DS_Store
+*.sqlite
+*.zip
+__pycache__/

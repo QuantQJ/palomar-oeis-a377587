@@ -1,0 +1,1 @@
+2026-12-04 localhost a377587-2582047fd1ac92e2: range 1125899906842624 1125904201809920 exponents 13 odd_checked 2147483648 hits 0  (slice [2^50, 2^50+2^32) below the fleet start; run by Claude)

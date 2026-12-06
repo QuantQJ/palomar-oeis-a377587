@@ -1,0 +1,54 @@
+{
+  "sequence": "A377587",
+  "index": 13,
+  "strict_lower": 9579717479644588,
+  "upper": 9579717479644589,
+  "proved_exact": true,
+  "prime_square_witnesses_by_exponent": [
+    3,
+    13,
+    19,
+    101,
+    7,
+    5,
+    3,
+    29,
+    23,
+    41,
+    11,
+    17,
+    3
+  ],
+  "contiguous_odds_since_published_cutoff": 4226908786400982,
+  "completed_chunks": {
+    "dgx-spark": 275062,
+    "dgx-spark2": 361611,
+    "localhost": 85994,
+    "studio": 261487
+  },
+  "host_activity": {
+    "studio": {
+      "status": "recent_verified_receipt",
+      "last_verified_receipt_unix": 1796534581,
+      "last_failure_unix": null
+    },
+    "dgx-spark": {
+      "status": "retrying",
+      "last_verified_receipt_unix": 1796528647,
+      "last_failure_unix": 1796534512
+    },
+    "dgx-spark2": {
+      "status": "recent_verified_receipt",
+      "last_verified_receipt_unix": 1796534534,
+      "last_failure_unix": null
+    },
+    "localhost": {
+      "status": "stale_receipt",
+      "last_verified_receipt_unix": 1796517434,
+      "last_failure_unix": null
+    }
+  },
+  "recent_receipt_window_seconds": 900,
+  "assigned": [],
+  "updated_unix": 1796534581
+}

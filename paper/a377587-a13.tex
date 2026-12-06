@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{The thirteenth term of OEIS A377587:\\ $a(13)=9579717479644589$}
+\author{James Campbell Ross Stuart Kerr}\date{December 6, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+OEIS sequence A377587 lists, for each $n$, the least odd integer $m>1$ such that $m-2^k$ is not squarefree for every $1\le k\le n$; it measures how far an odd number can be from a representation as a squarefree number plus a power of two (Erd\H{o}s Problem 11). Twelve terms were known, with no further term below $2^{50}$ (Hercher). We report $a(13)=9579717479644589$. The upper bound is an explicit example, checked in Lean~4. Minimality is the result of an exhaustive sieve of every odd integer from $2^{50}$ to that number. The computation has not been independently repeated.
+\end{abstract}
+\section{Statement}
+Let $N=9579717479644589$. Then $N$ is odd and for $k=1,\dots,13$ the number $N-2^k$ is divisible by $p_k^2$, with $p_k$ and the quotients $(N-2^k)/p_k^2$ as follows.
+\begin{center}\begin{tabular}{rrr}\toprule $k$ & $p_k$ & $(N-2^k)/p_k^2$\\\midrule
+1 & 3 & 1064413053293843 \\
+2 & 13 & 56684718814465 \\
+3 & 19 & 26536613517021 \\
+4 & 101 & 939095919973 \\
+5 & 7 & 195504438360093 \\
+6 & 5 & 383188699185781 \\
+7 & 3 & 1064413053293829 \\
+8 & 29 & 11390865017413 \\
+9 & 23 & 18109106766813 \\
+10 & 41 & 5698820630365 \\
+11 & 11 & 79171218840021 \\
+12 & 17 & 33147811348237 \\
+13 & 3 & 1064413053292933 \\
+\bottomrule\end{tabular}\end{center}
+Further, $N-2^{14}=5\cdot7\cdot13\cdot149\cdot141304188799$ is squarefree, so $N$ is the sum of a squarefree number and a power of two and is not a counterexample to Erd\H{o}s's conjecture.
+
+\medskip\noindent\textbf{Result.} No odd $m$ with $2^{50}\le m<N$ has $m-2^k$ non-squarefree for all $1\le k\le 13$. Together with Hercher's verification that A377587 has no further term below $2^{50}$ \cite{hercher}, this gives $a(13)=N$.
+
+\section{Method}
+The example $N$ was found on December 3, 2026 by a search over residue classes: for a choice of thirteen small primes $p_1,\dots,p_{13}$ the conditions $m\equiv 2^k \pmod{p_k^2}$, where compatible, determine $m$ modulo the least common multiple of the $p_k^2$, and the least odd solution is a candidate.
+
+Minimality was established by an exhaustive sieve, the same approach as in \cite{hercher}. Since $m$ is odd, each $m-2^k$ is odd, so only squares of odd primes matter. For an interval $[L,H)$ the program marks, in a bit array indexed by odd integers, every odd integer divisible by $p^2$ for some odd prime $p\le\sqrt H$; an odd $m$ is reported exactly when the thirteen positions $m-2,\ m-4,\dots,m-2^{13}$ are all marked. The range from $2^{50}$ to $N+1$ was cut into $984{,}154$ intervals of length $2^{33}$ (the last one shorter) preceded by one of length $2^{32}$, and distributed over four machines (CPU only). Each completed interval was recorded with its bounds, the reporting machine, the hits and a hash of the program source. Every reported hit is re-checked with PARI/GP by factoring.
+
+\section{Checks}
+\begin{itemize}
+\item The same program, run with $n=1,\dots,8$ from the bottom of the range and with $n=12$ on the interval containing it, returns the published terms $a(1),\dots,a(8)$ and $a(12)=60690478781437$.
+\item The interval records are contiguous from $2^{50}+2^{32}$ to $N+1$ with no gap or overlap; the first $2^{32}$ above $2^{50}$ has two separate receipts. All records carry the same source hash.
+\item The only hit in the whole range is $N$ itself, in the final interval.
+\item The divisibility statements of Section~1 are proved in Lean~4 with Mathlib (theorem \texttt{OeisA377587.thirteen\_fold\_example}), using only the standard axioms.
+\end{itemize}
+\section{Limits}
+Minimality is a computer search, run once, by one program; it is not a formal proof and relies on \cite{hercher} below $2^{50}$. Hercher's heuristic density for integers with this property, about $1.57\cdot10^{-16}$ per odd integer (our evaluation of the product in \cite{hercher}), predicts about $0.66$ examples in the range searched, so finding none is unremarkable. The Lean theorem covers the upper bound only.
+
+\medskip\noindent\textbf{Materials.} Source code, the interval database and the Lean files: \url{https://github.com/QuantQJ/palomar-oeis-a377587} and the Zenodo record of this note. Computation and drafting were assisted by AI coding agents (Claude, Anthropic), directed by the author.
+\begin{thebibliography}{9}
+\bibitem{hercher} C. Hercher, On the sum of squarefree integers and a power of two, \emph{J. Integer Seq.} 28 (2025), Article 25.3.1; arXiv:2411.01964.
+\bibitem{oeis} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, A377587, \url{https://oeis.org/A377587}.
+\bibitem{erdos} T. Bloom, Erd\H{o}s Problem 11, \url{https://www.erdosproblems.com/11}.
+\bibitem{gs} A. Granville and K. Soundararajan, A binary additive problem of Erd\H{o}s and the order of $2$ mod $p^2$, \emph{Ramanujan J.} 2 (1998), 283--298.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A 13-fold example for OEIS A377587 (Erdős Problem 11): 9579717479644589 - 2^k is not squarefree for 1 <= k <= 13"
+  description: >-
+    OEIS A377587 gives, for each n, the least odd integer m > 1 such that m - 2^k is
+    not squarefree for all 1 <= k <= n; it arises from the conjecture of Erdős that
+    every odd integer greater than 1 is the sum of a squarefree number and a power of
+    two. Twelve terms are listed, with no further term below 2^50. The formalization
+    proves that N = 9579717479644589 is odd and that N - 2^k is not squarefree for
+    every 1 <= k <= 13, so that a(13) <= N. That N is the least such integer, hence
+    a(13) = N, is the result of an exhaustive computer search described in the
+    accompanying note; it is not proved in Lean.
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11Y55", "11B83"]
+
+sources:
+  - title: "The thirteenth term of OEIS A377587: a(13) = 9579717479644589"
+    authors:
+      - "James Campbell Ross Stuart Kerr"
+    id: "https://github.com/QuantQJ/palomar-oeis-a377587/blob/main/paper/a377587-a13.pdf"
+    type: "other"
+    location: "Section 1 (Statement), table of prime-square witnesses"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Type: note by the author, in this repository. The Lean theorem is the
+      divisibility statement of Section 1. The minimality result of the note is not
+      formalized.
+  - title: "OEIS A377587: Smallest odd integers 1 < m with m - 2^k not squarefree for all 1 <= k <= n"
+    authors:
+      - "Christian Hercher"
+    id: "https://oeis.org/A377587"
+    type: "other"
+    location: "https://oeis.org/A377587"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Type: OEIS entry. The entry lists a(1)-a(12) and states that there are no other terms below 2^50."
+  - title: "On the Sum of Squarefree Integers and a Power of Two"
+    authors:
+      - "Christian Hercher"
+    id: "arXiv:2411.01964"
+    type: "paper"
+    location: "J. Integer Seq. 28 (2025), Article 25.3.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    One theorem: 9579717479644589 is odd, exceeds 2^13, and 9579717479644589 - 2^k is
+    not squarefree for each 1 <= k <= 13. This gives the upper bound a(13) <=
+    9579717479644589. Not in Lean: the sequence A377587 as a Lean object, the
+    minimality of this integer (an exhaustive sieve from 2^50, recorded in
+    computation/ and the note), the verification below 2^50 (Hercher), and the fact
+    that 9579717479644589 - 2^14 is squarefree.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA377587.thirteen_fold_example"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout and running the search programs on the author's machines, directed by the author"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machines"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The search programs, the Lean proof and
+    the note were written by AI coding agents and run locally. The example was found
+    by a residue-class search and the minimality search was an exhaustive sieve.
+
+fidelity:
+  divergences: >-
+    (1) The Lean theorem states only that the given integer has the 13-fold property;
+    it does not define A377587 or state that the integer is the least one. (2)
+    Subtraction is on natural numbers; the conjunct 2^13 < 9579717479644589 records
+    that no subtraction is truncated. (3) Non-squarefreeness is proved by exhibiting a
+    prime whose square divides; the note lists the same primes.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Neither the Lean statement nor the computation has been reviewed by a third party.
+    The value has not been submitted to the OEIS at the time of writing.
+
+alignment:
+  namespace: "OeisA377587"
+  statements:
+    - source: "Note, Section 1"
+      lean: "OeisA377587.thirteen_fold_example"
+      module: "Solution"
+      status: "proved"
+      note: "Upper bound only; see status.scope and fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; Christian Hercher for the sequence and the verification below 2^50; Thomas Bloom's Erdős Problems site."
