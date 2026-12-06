@@ -10,6 +10,8 @@
   other example (984,154 intervals, finished December 5, 2026). See `computation/` and
   `paper/a377587-a13.pdf`. This has not been independently repeated.
 
+Note and full archive (including the interval database): https://doi.org/10.5281/zenodo.24889451
+
 Build: `lake build` (Lean 4.35.0, Mathlib v4.35.0). Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 `computation/`: `a377587_interval.cpp` (the sieve), `a377587_fleet.py` (the coordinator as run),
