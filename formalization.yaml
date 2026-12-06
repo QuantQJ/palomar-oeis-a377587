@@ -2,14 +2,22 @@
 version: "v0.4"
 
 project:
-  name: "A 13-fold example for OEIS A377587 (Erdős Problem 11): 9579717479644589 - 2^k is not squarefree for 1 <= k <= 13"
+  name: "OEIS A377587 (Erdős Problem 11) in Lean: definition, first four terms, monotonicity, and the first upper bound for a(13)"
   description: >-
-    OEIS A377587 gives, for each n, the least odd integer m > 1 such that m - 2^k is
-    not squarefree for all 1 <= k <= n; it arises from the conjecture of Erdős that
-    every odd integer greater than 1 is the sum of a squarefree number and a power of
-    two. Twelve terms are listed, with no further term below 2^50. The formalization
-    proves that N = 9579717479644589 is odd and that N - 2^k is not squarefree for
-    every 1 <= k <= 13, so that a(13) <= N. That N is the least such integer, hence
+    OEIS A377587 gives, for each n, the least odd integer m such that m - 2^k is not
+    squarefree for all 1 <= k <= n; it arises from the conjecture of Erdős that every
+    odd integer greater than 1 is the sum of a squarefree number and a power of two.
+    Twelve terms are listed. For the thirteenth term the published information is a
+    lower bound only: Hercher's search shows there is no further term below 2^50, and
+    no admissible integer for n = 13, hence no upper bound for a(13), appears in the
+    OEIS entry or in Hercher's paper. The formalization defines the sequence in Lean,
+    proves a(1), ..., a(4) = 11, 29, 533, 849 (admissibility and minimality), proves
+    that a(n) <= a(n+1) whenever a(n+1) exists, and proves that N = 9579717479644589
+    is admissible for n = 13. This shows that a(13) exists and, with Hercher's bound,
+    that 2^50 < a(13) <= N < 2^53.1; N is an odd integer for which the first 13
+    powers of two all fail, one more than for any listed term. It is also proved that
+    N - 2^14 is squarefree, so the run has length exactly 13 and N is not a
+    counterexample to the conjecture. That N is the least admissible integer, hence
     a(13) = N, is the result of an exhaustive computer search described in the
     accompanying note; it is not proved in Lean.
   authors:
@@ -32,9 +40,10 @@ sources:
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      Type: note by the author, in this repository. The Lean theorem is the
-      divisibility statement of Section 1. The minimality result of the note is not
-      formalized.
+      Type: note by the author, in this repository and at
+      https://doi.org/10.5281/zenodo.24889451. The Lean theorem `thirteen` is the
+      divisibility statement of Section 1 together with the squarefreeness of N - 2^14.
+      The minimality result of the note is not formalized.
   - title: "OEIS A377587: Smallest odd integers 1 < m with m - 2^k not squarefree for all 1 <= k <= n"
     authors:
       - "Christian Hercher"
@@ -55,12 +64,13 @@ sources:
 
 status:
   scope: >-
-    One theorem: 9579717479644589 is odd, exceeds 2^13, and 9579717479644589 - 2^k is
-    not squarefree for each 1 <= k <= 13. This gives the upper bound a(13) <=
-    9579717479644589. Not in Lean: the sequence A377587 as a Lean object, the
-    minimality of this integer (an exhaustive sieve from 2^50, recorded in
-    computation/ and the note), the verification below 2^50 (Hercher), and the fact
-    that 9579717479644589 - 2^14 is squarefree.
+    Two definitions (Admissible, a) and three theorems. first_four: a(1), a(2), a(3),
+    a(4) = 11, 29, 533, 849, with minimality. a_le_succ: a(n) <= a(n+1) whenever some
+    integer is admissible for n+1. thirteen: N = 9579717479644589 is admissible for
+    n = 13, a(12) <= a(13) <= N, N - 2^14 is squarefree, and N is not admissible for
+    n = 14. Not in Lean: the values a(5), ..., a(12), the minimality of N (an
+    exhaustive sieve from 2^50, recorded in computation/ and the note), and the
+    verification below 2^50 (Hercher).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -68,7 +78,23 @@ status:
     - Classical.choice
     - Quot.sound
   main_results:
-    - declaration: "OeisA377587.thirteen_fold_example"
+    - declaration: "OeisA377587.thirteen"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "OeisA377587.first_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "OeisA377587.a_le_succ"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -96,27 +122,40 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) The Lean theorem states only that the given integer has the 13-fold property;
-    it does not define A377587 or state that the integer is the least one. (2)
-    Subtraction is on natural numbers; the conjunct 2^13 < 9579717479644589 records
-    that no subtraction is truncated. (3) Non-squarefreeness is proved by exhibiting a
-    prime whose square divides; the note lists the same primes.
+    (1) The OEIS name does not state a lower limit on m; the Lean definition requires
+    2^n < m, so that every m - 2^k with k <= n is a positive integer and natural-number
+    subtraction is not truncated. All listed terms satisfy this. (2) `a n` is an
+    infimum over natural numbers and equals 0 if no integer is admissible; the theorem
+    `thirteen` shows the set is nonempty for n = 13. (3) The theorem `thirteen` bounds
+    a(13) from above and does not state that N is the least admissible integer.
+    (4) Non-squarefreeness is proved by exhibiting a prime whose square divides; the
+    note lists the same primes. Squarefreeness of N - 2^14 = 5 * 7 * 13 * 149 *
+    141304188799 is proved by trial division of the last factor up to 5209 and a
+    perfect-square check.
 
 review:
   status: "self-assessed"
   reviewers:
     - "none"
   notes: >-
-    Neither the Lean statement nor the computation has been reviewed by a third party.
+    Neither the Lean statements nor the computation has been reviewed by a third party.
     The value has not been submitted to the OEIS at the time of writing.
 
 alignment:
   namespace: "OeisA377587"
   statements:
     - source: "Note, Section 1"
-      lean: "OeisA377587.thirteen_fold_example"
+      lean: "OeisA377587.thirteen"
       module: "Solution"
       status: "proved"
-      note: "Upper bound only; see status.scope and fidelity.divergences."
+      note: "Upper bound and exact run length; minimality is not formalized. See status.scope and fidelity.divergences."
+    - source: "OEIS A377587, DATA, a(1)-a(4)"
+      lean: "OeisA377587.first_four"
+      module: "Solution"
+      status: "proved"
+    - source: "OEIS A377587, COMMENTS (monotonicity)"
+      lean: "OeisA377587.a_le_succ"
+      module: "Solution"
+      status: "proved"
 
 acknowledgements: "Mathlib; the OEIS and its editors; Christian Hercher for the sequence and the verification below 2^50; Thomas Bloom's Erdős Problems site."

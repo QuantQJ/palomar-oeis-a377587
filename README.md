@@ -3,9 +3,14 @@
 [A377587](https://oeis.org/A377587): the least odd m > 1 such that m - 2^k is not squarefree for all
 1 <= k <= n (Erdős Problem 11). Twelve terms were known, with none further below 2^50 (Hercher).
 
-- **Upper bound, proved in Lean 4:** `Solution.lean` proves that N = 9579717479644589 is odd and
-  N - 2^k is not squarefree for k = 1, ..., 13 (prime-square witnesses 3, 13, 19, 101, 7, 5, 3, 29,
-  23, 41, 11, 17, 3). `Challenge.lean` is the statement. The Lean theorem does not assert minimality.
+- **Proved in Lean 4** (`Solution.lean`; `Challenge.lean` holds the statements):
+  - the sequence is defined (`OeisA377587.a`), and a(1), ..., a(4) = 11, 29, 533, 849 with minimality;
+  - a(n) <= a(n+1) whenever a(n+1) exists;
+  - N = 9579717479644589 is admissible for n = 13 (prime-square witnesses 3, 13, 19, 101, 7, 5, 3,
+    29, 23, 41, 11, 17, 3), so a(13) exists and a(12) <= a(13) <= N. With Hercher's search this gives
+    2^50 < a(13) <= N < 2^53.1, the first published upper bound for a(13);
+  - N - 2^14 is squarefree, so the run has length exactly 13.
+  The Lean theorems do not assert that N is the least admissible integer.
 - **Minimality, by computation:** an exhaustive sieve of every odd integer from 2^50 to N found no
   other example (984,154 intervals, finished December 5, 2026). See `computation/` and
   `paper/a377587-a13.pdf`. This has not been independently repeated.

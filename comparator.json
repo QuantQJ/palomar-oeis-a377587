@@ -1,8 +1,19 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["OeisA377587.thirteen_fold_example"],
-  "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "theorem_names": [
+    "OeisA377587.first_four",
+    "OeisA377587.a_le_succ",
+    "OeisA377587.thirteen"
+  ],
+  "definition_names": [
+    "OeisA377587.Admissible",
+    "OeisA377587.a"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }
