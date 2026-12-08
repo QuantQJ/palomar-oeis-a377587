@@ -24,3 +24,8 @@ Build: `lake build` (Lean 4.35.0, Mathlib v4.35.0). Axioms: `propext`, `Classica
 is in the Zenodo record), `a377587_verify.gp` (PARI/GP check of a hit).
 
 Licence: Apache-2.0.
+
+## Feedback
+
+- If you know an earlier statement, proof or formalization of a result here, please [open an issue](https://github.com/QuantQJ/palomar-oeis-a377587/issues/new) with the reference.
+- Reports of an error, a gap in a proof, or a statement that does not say what this README claims are welcome the same way.
