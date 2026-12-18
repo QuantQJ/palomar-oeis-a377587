@@ -30,9 +30,10 @@ partial blocks, including their prefixes, with a direct prime-square sieve.
 Two-block test bands exercise both the prefix carried between blocks and
 the prefix rebuilt at each band restart. The executable retains its full
 band size of 2^31 odd positions. The comparison rejects marks on squarefree
-integers and missing marks on multiples of
-non-deferred prime squares. Multiples of deferred squares may also be
-marked by the cofactor loop.
+integers and missing marks on multiples of non-deferred prime squares.
+Multiples of deferred squares may also be marked by the cofactor loop.
+A short interval near a(13) tests a required cofactor of 30011. Separate
+integer square-root checks cover rounding near the upper limit.
 
 A prime square other than 9 divides at most one shifted odd number for these
 exponent windows. The replay tool leaves some small prime squares unmarked and

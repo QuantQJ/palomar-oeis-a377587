@@ -34,23 +34,40 @@ void inspect_marks(int k, U first, const U* bits, I size) {
     }
 }
 
+template<int K> void check_interval(U low, U count) {
+    constexpr U band = U(1) << 21;
+    const U high = low + 2*count;
+    next_odd = low + 1;
+    replay<K, inspect_marks, band>(low, high);
+    if (next_odd != high + 1) throw std::runtime_error("incomplete interval");
+}
+
 template<int K> void test_marks() {
     // Two blocks per band test both carried and freshly rebuilt prefixes.
     // Include two full bands followed by a partial third band.
-    constexpr U band = U(1) << 21;
     // The higher interval also puts 65537^2 in the prefix and spans squares
     // on both sides of the bin and cofactor cutoffs.
-    for (U low : {U(1) << K, U(65537)*65537 + 1}) {
-        const U high = low + 2*(2*band + 513);
-        next_odd = low + 1;
-        replay<K, inspect_marks, band>(low, high);
-        if (next_odd != high + 1) throw std::runtime_error("incomplete interval");
+    constexpr U count = (U(1) << 22) + 513;
+    check_interval<K>(U(1) << K, count);
+    check_interval<K>(U(65537)*65537 + 1, count);
+}
+
+void test_roots() {
+    // Check both sides of exact squares where conversion to double can
+    // round the input, without allocating a reference sieve up to 2^31.
+    for (U d : {U(100000001), U(1) << 30, (U(1) << 31) - 1}) {
+        if (isqrt(d*d - 1) != d-1 || isqrt(d*d) != d || isqrt(d*d + 1) != d)
+            throw std::runtime_error("wrong integer square root");
     }
 }
 
 int main() try {
     test_marks<11>(); test_marks<12>(); test_marks<13>();
     test_marks<14>(); test_marks<15>(); test_marks<16>();
+    // The first odd position has just one prime-square divisor, 564983^2.
+    // Its prime exceeds top, so only the cofactor m = 30011 can mark it.
+    check_interval<13>(U(30011)*564983*564983 - 1, 513);
+    test_roots();
     return 0;
 } catch (const std::exception& e) {
     std::cerr << e.what() << '\n';
