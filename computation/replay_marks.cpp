@@ -35,13 +35,15 @@ void inspect_marks(int k, U first, const U* bits, I size) {
 }
 
 template<int K> void test_marks() {
-    // Exercise the prefix starting at 1, a full block, and a partial tail.
+    // Two blocks per band test both carried and freshly rebuilt prefixes.
+    // Include two full bands followed by a partial third band.
+    constexpr U band = U(1) << 21;
     // The higher interval also puts 65537^2 in the prefix and spans squares
     // on both sides of the bin and cofactor cutoffs.
     for (U low : {U(1) << K, U(65537)*65537 + 1}) {
-        const U high = low + 2*((1U << 20) + 513);
+        const U high = low + 2*(2*band + 513);
         next_odd = low + 1;
-        replay<K, inspect_marks>(low, high);
+        replay<K, inspect_marks, band>(low, high);
         if (next_odd != high + 1) throw std::runtime_error("incomplete interval");
     }
 }

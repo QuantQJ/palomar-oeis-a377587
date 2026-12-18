@@ -27,7 +27,10 @@ at and just after the start of the second band.
 
 For each exponent count, `replay_marks.cpp` compares the marks in full and
 partial blocks, including their prefixes, with a direct prime-square sieve.
-It rejects marks on squarefree integers and missing marks on multiples of
+Two-block test bands exercise both the prefix carried between blocks and
+the prefix rebuilt at each band restart. The executable retains its full
+band size of 2^31 odd positions. The comparison rejects marks on squarefree
+integers and missing marks on multiples of
 non-deferred prime squares. Multiples of deferred squares may also be
 marked by the cofactor loop.
 

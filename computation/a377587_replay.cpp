@@ -95,7 +95,9 @@ std::vector<U> odd_squares(I top) {
 }
 
 // Tests can inspect each completed block, including the carried prefix.
-template<int K, auto inspect = nullptr> void replay(U low, U high) {
+// Smaller test bands exercise restarts without scanning billions of positions.
+template<int K, auto inspect = nullptr, U band = U(1) << 31>
+void replay(U low, U high) {
     static_assert(11 <= K && K <= 16);
     // If p^2 divides two remainders then p^2 divides 2^gap - 1.
     // For 1 <= gap <= 15 only 3 can repeat, with period 6. Defer
@@ -103,7 +105,7 @@ template<int K, auto inspect = nullptr> void replay(U low, U high) {
     constexpr I defer = 1 + K - (K+5)/6 - 4;
     constexpr I pad = 1U << (K-1);
     constexpr I block = 1U << 20;     // odd positions per bit array
-    constexpr U band = U(1) << 31;    // amortize large-square enumeration
+    static_assert(band > 0 && band % block == 0);
     const I top = std::max(251U, I(2 * std::cbrt(double(high))));
     const auto squares = odd_squares(top);
     const auto split = std::lower_bound(squares.begin(), squares.end(), U(block));
