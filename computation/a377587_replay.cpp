@@ -3,9 +3,11 @@
 #include <algorithm>
 #include <charconv>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <iostream>
+#include <type_traits>
 #include <vector>
 #ifdef __AVX512F__
 #include <immintrin.h>
@@ -92,7 +94,8 @@ std::vector<U> odd_squares(I top) {
     return squares;
 }
 
-template<int K> void replay(U low, U high) {
+// Tests can inspect each completed block, including the carried prefix.
+template<int K, auto inspect = nullptr> void replay(U low, U high) {
     static_assert(11 <= K && K <= 16);
     // If p^2 divides two remainders then p^2 divides 2^gap - 1.
     // For 1 <= gap <= 15 only 3 can repeat, with period 6. Defer
@@ -134,8 +137,8 @@ template<int K> void replay(U low, U high) {
             }
         }
 
-        // For d > top enumerate the odd cofactor first. Composite d
-        // also give valid marks. The floating cutoff affects only cost.
+        // top affects only speed. For every odd d > top, enumerate the
+        // cofactor m first to cover m*d*d. Composite d also give valid marks.
         for (U m = 1; m <= last/(U(top+1)*(top+1)); m += 2) {
             U d = isqrt(last/m);
             if (d%2 == 0) --d;
@@ -152,6 +155,9 @@ template<int K> void replay(U low, U high) {
                 offset[j] = t - len;
             }
             for (I t : bins[b/block]) body[t/64] |= U(1) << (t%64);
+
+            if constexpr (!std::is_same_v<decltype(inspect), std::nullptr_t>)
+                inspect(K, low + 2*(base+b) + 1 - 2*pad, bits.data(), pad + len);
 
             auto check = [&](I i) {
                 const U n = low + 2*(base+b+i) + 1;

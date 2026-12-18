@@ -19,6 +19,8 @@ def run(directory, flags):
     replay = build(directory, "a377587_replay", flags)
     subprocess.run([build(directory, "replay_masks", flags)], check=True)
     print("All 129024 masks passed.")
+    subprocess.check_output([build(directory, "replay_marks", flags)])
+    print("Sieve marks and prefixes passed for K=11..16.")
     count = 0
 
     def compare(low, high, k):
@@ -45,6 +47,11 @@ def run(directory, flags):
             compare(a, b, k)
         for d in [-1, 0, 1]:
             compare(n - 1 - 2*((1 << 20) + d), n + 257, k)
+    # Place a known hit just after, exactly at and just before the first
+    # odd position of the second band (2^31 odd positions per band).
+    n = 9579717479644589
+    for d in (-2, 0, 2):
+        compare(n - 1 - (1 << 32) + d, n + 257, 13)
     print(count, "intervals matched the original program.")
 
     # Above the original range, validate the witnesses without a sieve.

@@ -23,6 +23,11 @@ Build: `lake build` (Lean 4.35.0, Mathlib v4.35.0). Axioms: `propext`, `Classica
 `a377587_live.json` (final report), `verify.py` (witness and coverage checks; the interval database
 is in the Zenodo record), `a377587_verify.gp` (PARI/GP check of a hit).
 
+For optional [interval replay](computation/README.md#optional-interval-replay),
+`computation/a377587_replay.cpp` is a separate C++17 implementation.
+`test_replay.py` compares it with the archived sieve and runs the filter
+and sieve tests in `replay_masks.cpp` and `replay_marks.cpp`.
+
 Licence: Apache-2.0.
 
 ## Feedback

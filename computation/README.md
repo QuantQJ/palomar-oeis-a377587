@@ -7,7 +7,9 @@ Compile: `c++ -O3 -std=c++17 -o sieve a377587_interval.cpp`. Run: `./sieve <low>
 
 The archived computation above used the original interval program. For a separate
 CPU implementation with the same hit and range lines, try the following from this
-directory. The first comparison replays the archived first chunk.
+directory. The first comparison checks output compatibility with the archived
+first chunk. That interval has no hits, so a matching receipt alone cannot
+establish that the sieve marks every required position.
 
 ```sh
 c++ -O3 -std=c++17 a377587_replay.cpp -o replay
@@ -19,8 +21,15 @@ python3 test_replay.py
 Pass even endpoints with `2^k <= low < high <= 2^62` and `11 <= k <= 16`.
 The upper endpoint is excluded. For a local build add `-march=native` to the
 compile and test commands to enable AVX-512 on capable hosts. Compile separately
-on each target CPU. Tests cover every four-mark filter input and compare intervals
-with the original program in the shared range.
+on each target CPU. The tests exhaust the four-mark filter inputs and compare 120 intervals with
+the original program. Three intervals put the known a(13) hit just before,
+at and just after the start of the second band.
+
+For each exponent count, `replay_marks.cpp` compares the marks in full and
+partial blocks, including their prefixes, with a direct prime-square sieve.
+It rejects marks on squarefree integers and missing marks on multiples of
+non-deferred prime squares. Multiples of deferred squares may also be
+marked by the cofactor loop.
 
 A prime square other than 9 divides at most one shifted odd number for these
 exponent windows. The replay tool leaves some small prime squares unmarked and
